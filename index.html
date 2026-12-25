@@ -110,7 +110,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sig);outline-offset
 footer{background:#1a1a1a;color:#FFFFFF;--bg:#FFFFFF;--teal:#000000}
 footer h2{color:#fff}
 footer .btn.fill{background:#FCA311!important;color:#000000!important;border-color:#FCA311!important}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+.checks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;font-size:17px}
+.checks b{color:#FCA311;font-weight:600}
+.checks .ck{color:#fff;margin-left:4px;font-family:"Segoe UI Symbol","DejaVu Sans",sans-serif}
 footer p{opacity:.92;margin-top:12px;max-width:52ch}
 footer .btn{border-color:var(--bg);color:var(--bg)}
 footer .btn.fill{background:var(--bg);color:var(--teal)}
@@ -247,7 +250,6 @@ nav.top{z-index:20}
   <div class="wrap">
     <div class="sec-head">
       <div><h2>Projects</h2></div>
-      <p>Antennas from the McGill Rocket Team, our AeroHacks drone and Marshall, our firefighting robot. Open any project for the details.</p>
     </div>
     <div class="tools">
       <div class="chips" id="chips" role="group" aria-label="Filter by area"></div>
@@ -263,6 +265,11 @@ nav.top{z-index:20}
   <div class="wrap">
     <div>
       <h2>Let's connect</h2>
+      <ul class="checks">
+        <li><b>Low-pass:</b> filtered <span class="ck" aria-label="done">✔︎</span></li>
+        <li><b>P-N:</b> junctioned <span class="ck" aria-label="done">✔︎</span></li>
+        <li><b>Short:</b> circuited <span class="ck" aria-label="done">✔︎</span></li>
+      </ul>
     </div>
     <div class="contact">
       <span>Personal email</span>
