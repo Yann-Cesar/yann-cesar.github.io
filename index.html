@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yann Takougang Portfolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%229%22%20fill%3D%22%2314213D%22/%3E%3Cpath%20d%3D%22M11%207.5%2016%2013.5%2021%207.5M16%2013.5V22.5%22%20fill%3D%22none%22%20stroke%3D%22%23FCA311%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M12%2026.8h8%22%20stroke%3D%22%23E5E5E5%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2213.5%22%20r%3D%222%22%20fill%3D%22%23FFFFFF%22/%3E%3Cpath%20d%3D%22M5.5%209a6.5%206.5%200%200%201%202.2-4.6M26.5%209a6.5%206.5%200%200%200-2.2-4.6%22%20fill%3D%22none%22%20stroke%3D%22%23E5E5E5%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.85%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: an engineer's portfolio, calm and precise
+   IDEA an antenna test report: polar radiation plots, wavefronts, cool lab-instrument colours
+   PICTURE a full-width field of wavefronts radiating from a dipole, with a polar gain plot; each project gets its own generated plot
+   COLOUR ice ground, deep ink, glacier teal dominant, cobalt support, one cyan signal accent
+   TYPE Space Grotesk display + Inter text
+   LAYOUT title band across the top, wave picture full-bleed beneath; phone stacks title, picture, nav chips */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F5F5,#000000);
+--ink:light-dark(#000000,#FFFFFF);
+--soft:light-dark(#4a4f5c,#b0b6c2);
+--panel:light-dark(#ffffff,#0f1930);
+--line:light-dark(#d4d4d4,#26324d);
+--teal:light-dark(#14213D,#FCA311);
+--cobalt:light-dark(#555b66,#E5E5E5);
+--sig:light-dark(#b37400,#8ea6d8);
+--deep:#1a1a1a;
+--onDeep:#FFFFFF}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,64px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:600}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font:700 18px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:34px;flex:none}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover,.links a.on{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.hero{padding-top:clamp(36px,5vw,64px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero .lede{font-size:18px;color:var(--soft);max-width:60ch;margin-top:18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px}
+.fact{border-left:2px solid var(--teal);padding:4px 0 4px 14px}
+.fact b{display:block;font:600 17px "Space Grotesk",sans-serif}
+.fact span{color:var(--soft);font-size:14px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--teal);color:var(--teal);background:transparent;cursor:pointer}
+.btn.fill{background:#FCA311;border-color:#FCA311;color:#000}
+.btn:hover{filter:brightness(1.08)}
+.field{position:relative;height:clamp(240px,34vw,400px);margin-top:clamp(28px,4vw,48px);background:var(--deep);overflow:hidden}
+.field svg{position:absolute;inset:0;width:100%;height:100%}
+.field text{font:500 13px Inter,sans-serif}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head p{color:var(--soft);max-width:56ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:16px Inter,sans-serif;width:min(260px,100%)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--teal)}
+.card .art{height:190px;background:var(--deep);position:relative}
+.card .art svg{position:absolute;inset:0;width:100%;height:100%}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--soft);font-size:14px}
+.meta b{color:var(--teal);font-weight:600}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--cobalt) 12%,transparent);color:var(--cobalt);white-space:nowrap}
+.card{--ac:var(--teal)}
+.card[data-a=RF]{--ac:light-dark(#9a6200,#FCA311)}
+.card[data-a=Ground]{--ac:light-dark(#555b66,#E5E5E5)}
+.card[data-a=Integration]{--ac:light-dark(#2c4170,#8ea6d8)}
+.card .meta b{color:var(--ac)}
+.card .tag{background:color-mix(in srgb,var(--ac) 13%,transparent);color:var(--ac)}
+.card:hover{border-color:var(--ac)}
+.fact:nth-child(1){border-color:light-dark(#FCA311,#FCA311)}
+.fact:nth-child(2){border-color:light-dark(#555b66,#E5E5E5)}
+.fact:nth-child(3){border-color:light-dark(#14213D,#8ea6d8)}
+.fact:nth-child(4){border-color:light-dark(#2c4170,#8ea6d8)}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.sample{font-size:13px;color:var(--soft);margin-top:18px}
+.empty{padding:40px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:16px}
+.timeline{background:#1a1a1a;color:#fff}
+.timeline h2{color:#fff}
+.timeline .sec-head p{color:#E5E5E5}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;border-top:2px solid #3a4f7a}
+.tl div{padding:18px 18px 0 0;position:relative}
+.tl div::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:#FCA311;box-shadow:0 0 0 4px #1a1a1a}
+.tl b{display:block;font:600 22px "Space Grotesk",sans-serif;margin:6px 0}
+.tl span{color:#E5E5E5;font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.skills{display:grid;gap:14px}
+.sk{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:14px;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sk b{font-weight:600}
+.sk span{color:var(--soft)}
+.about p+p{margin-top:14px}
+.about p{max-width:62ch}
+footer{background:#1a1a1a;color:#FFFFFF;--bg:#FFFFFF;--teal:#000000}
+footer h2{color:#fff}
+footer .btn.fill{background:#FCA311!important;color:#000000!important;border-color:#FCA311!important}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+footer p{opacity:.92;margin-top:12px;max-width:52ch}
+footer .btn{border-color:var(--bg);color:var(--bg)}
+footer .btn.fill{background:var(--bg);color:var(--teal)}
+.contact{display:grid;gap:8px;font-size:16px}
+.contact span{opacity:.8;font-size:14px}
+.fine{border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);margin-top:36px;padding-top:18px;font-size:14px;opacity:.85}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(760px,calc(100vw - 32px));width:100%;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgba(3,17,26,.6)}
+dialog .art{height:240px;background:var(--deep);position:relative}
+dialog .art svg{position:absolute;inset:0;width:100%;height:100%}
+dialog[open]{position:fixed}
+dialog .x{z-index:3}
+dialog .art.photos{height:min(460px,62vw)}
+.gal{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.gnav:hover{background:#FCA311;color:#000}
+.gnav[disabled]{opacity:0;pointer-events:none}
+.gprev{left:12px}.gnext{right:12px}
+.gdots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2}
+.gdots button{width:10px;height:10px;padding:0;border-radius:50%;border:1.5px solid rgba(0,0,0,.35);background:rgba(255,255,255,.8);cursor:pointer}
+.gdots button[aria-current=true]{background:#FCA311;width:24px;border-radius:5px}
+.card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+dialog .in{padding:24px clamp(18px,4vw,32px) 28px;display:grid;gap:14px}
+dialog ul{margin:0;padding-left:20px}
+dialog li+li{margin-top:6px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(230,246,251,.15);color:#FFFFFF;font-size:22px;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+:root{--gold:#FCA311;--goldText:light-dark(#9a6200,#FCA311)}
+::selection{background:var(--gold);color:#000}
+nav.top{border-bottom:3px solid var(--gold)}
+.links a:hover,.links a.on{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+.fact{border-left:3px solid var(--gold)!important}
+.fact b{color:var(--ink)}
+.btn:not(.fill){border-color:var(--gold);color:var(--ink)}
+.btn:not(.fill):hover{background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.sec-head h2::after{content:"";display:block;width:64px;height:5px;background:var(--gold);border-radius:3px;margin-top:14px}
+.chip[aria-pressed=true]{background:var(--gold)!important;border-color:var(--gold)!important;color:#000!important}
+.chip:hover{border-color:var(--gold)}
+.search:focus{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:1px}
+.card:hover{border-color:var(--gold)}
+.card .art{border-bottom:4px solid var(--gold)}
+.tl b{color:var(--gold)}
+.sk b{color:var(--goldText)}
+.sk{border-bottom-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+.about h2::after,.two h3::after{content:"";display:block;width:64px;height:5px;background:var(--gold);border-radius:3px;margin-top:14px}
+footer{border-top:6px solid var(--gold)}
+footer h2::after{content:"";display:block;width:64px;height:5px;background:var(--gold);border-radius:3px;margin-top:14px}
+footer .btn:not(.fill){border-color:var(--gold);color:#fff}
+.fine{border-top-color:color-mix(in srgb,var(--gold) 50%,transparent)!important}
+dialog .art{border-bottom:4px solid var(--gold)}
+dialog h3{color:var(--goldText)}
+dialog li::marker{color:var(--gold)}
+.mine{border-left:3px solid var(--gold);padding:8px 0 8px 14px;background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:0 8px 8px 0}
+.x{background:var(--gold);color:#000}
+#bgfx{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+nav.top,header,main,footer,.field{position:relative;z-index:1}
+nav.top{z-index:20}
+.sk,.fact{background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.links a.resume{background:var(--gold);color:#000;gap:6px;margin-left:4px;box-shadow:none}
+.links a.resume:hover{background:#ffb83d;color:#000;box-shadow:none}
+.links a.resume svg{width:14px;height:14px}
+.xp{list-style:none;margin:0;padding:0;border-top:1px solid #3a3a3a}
+.xp li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,1fr);gap:8px 28px;align-items:baseline;padding:22px 0;border-bottom:1px solid #3a3a3a}
+.xp .when{color:#FCA311;font-weight:600;font-size:15px;white-space:nowrap}
+.xp .who{font:600 clamp(20px,2.2vw,26px)/1.15 "Space Grotesk",Inter,sans-serif;color:#fff}
+.xp .what{color:#d6d6d6;font-size:17px}
+.xp .now{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#FCA311;color:#000;font-size:12px;font-weight:600;vertical-align:2px}
+.card[data-a=Robotics]{--ac:light-dark(#555b66,#E5E5E5)}
+@media(max-width:760px){.xp li{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:860px){.hero .wrap,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links a{padding:10px 10px;font-size:14px}.sk{grid-template-columns:minmax(0,1fr);gap:2px}.card .art{height:160px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.pulse{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bgfx" aria-hidden="true"></canvas>
+
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#14213D"/><path d="M11 7.5 16 13.5 21 7.5M16 13.5V22.5" fill="none" stroke="#FCA311" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 26.8h8" stroke="#E5E5E5" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="13.5" r="2" fill="#FFFFFF"/><path d="M5.5 9a6.5 6.5 0 0 1 2.2-4.6M26.5 9a6.5 6.5 0 0 0-2.2-4.6" fill="none" stroke="#E5E5E5" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></svg>Yann Takougang</a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a class="resume" href="Yann_Takougang_Resume.pdf" target="_blank" rel="noopener">Resume<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 5 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Yann Cesar Takougang Mbuko</h1>
+      <p class="lede">Electrical engineering student at McGill and Antennas Project Lead on the McGill Rocket Team. I design, simulate and build the RF hardware that keeps a rocket talking to the ground. I'm always down to build something cool!</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>B.Eng. Honours Electrical</b><span>McGill University</span></div>
+      <div class="fact"><b>Exchange semester, Electrical Engineering</b><span>National University of Singapore (NUS) · Winter 2027</span></div>
+    </div>
+  </div>
+</header>
+<div class="field" aria-hidden="true"><svg id="hero"></svg></div>
+
+<main>
+<section class="band" id="about">
+  <div class="wrap two">
+    <div class="about">
+      <h2>About me</h2>
+      <p style="margin-top:18px">I'm a third-year electrical engineering student at McGill University, heading toward a career in RF engineering. Most of my hands-on learning happens on the McGill Rocket Team, where I lead the antennas project: taking a link requirement, turning it into a radiating structure, simulating it, then making it survive a launch.</p>
+      <p>Ever since I was a kid, I have always loved to express myself through creative outlets such as drawing, cooking, and random arts &amp; crafts. To me, engineering is its own artform and I try to improve my skills in the craft with each project I take on and the feedback I receive. Each challenge pushes me to my limits and yet I can't get enough of it.</p>
+      <p>I've completed two internships and I'm looking for an RF internship where I can work on real space and communications hardware.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:18px">Tools and skills</h3>
+      <div class="skills" id="skills"></div>
+    </div>
+  </div>
+</section>
+<section class="band timeline" id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Experience</h2>
+      <p>Industry internships, leadership on campus and the design team.</p>
+    </div>
+    <ol class="xp" id="xp"></ol>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>Projects</h2></div>
+      <p>Antennas from the McGill Rocket Team, our AeroHacks drone and Marshall, our firefighting robot. Open any project for the details.</p>
+    </div>
+    <div class="tools">
+      <div class="chips" id="chips" role="group" aria-label="Filter by area"></div>
+      <input class="search" id="q" type="search" placeholder="Search projects" aria-label="Search projects">
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's connect</h2>
+    </div>
+    <div class="contact">
+      <span>Personal email</span>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <b id="mail">cesarmbuko@gmail.com</b>
+        <button class="btn fill" id="copy" type="button">Copy</button>
+      </div>
+      <span style="margin-top:10px">LinkedIn</span>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <a class="btn" href="https://www.linkedin.com/in/yann-takougang/" target="_blank" rel="noopener">linkedin.com/in/yann-takougang</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap fine">© 2026 Yann Cesar Takougang Mbuko · Montréal</div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="art" id="dMedia"></div><button class="x" id="close" aria-label="Close">×</button>
+  <div class="in" id="dBody"></div>
+</dialog>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+{
+const P=[
+ {id:"conformal-dipole",title:"Conformal 433 MHz dipole",org:"McGill Rocket Team",area:"RF",kind:"dipole",
+  imgs:[{src:"img/conformal-antenna.png",alt:"HFSS model of the curved conformal dipole with its gamma match",pos:"center 58%",fit:"contain"},
+   {src:"img/conformal-airframe.png",alt:"The antenna modelled on the rocket airframe with the avionics bay inside",fit:"contain"},
+   {src:"img/conformal-flat-layout.png",alt:"Flat layout of the dipole arms and gamma match",fit:"contain"},
+   {src:"img/conformal-s11.png",alt:"Simulated S11: below −10 dB from 427.25 to 436.71 MHz",fit:"contain"},
+   {src:"img/conformal-gain.png",alt:"Simulated gain pattern at 433 MHz",fit:"contain"}],
+  sum:"A conformal dipole with a gamma match for the rocket's 433 MHz telemetry link, reaching a −10 dB bandwidth of nearly 10 MHz.",
+  how:["Designed a 433 MHz conformal dipole with a gamma match in Ansys HFSS","Modeled the rocket's airframe and avionics bay for flight-representative results","Achieved a −10 dB bandwidth of nearly 10 MHz"],
+  tags:["Ansys HFSS","Gamma match","433 MHz","Conformal"]},
+ {id:"folded-dipole",title:"Folded dipole PCB antenna",org:"McGill Rocket Team",area:"RF",kind:"folded",
+  imgs:[{src:"img/folded-pcb.png",alt:"HFSS model of the folded dipole on its PCB",pos:"center 55%",fit:"contain"},
+   {src:"img/folded-s11.png",alt:"Simulated S11 with its minimum near 433 MHz",fit:"contain"},
+   {src:"img/folded-gain.png",alt:"Simulated gain pattern at 433 MHz",fit:"contain"},
+   {src:"img/folded-vna.jpg",alt:"The manufactured antenna tuned with copper tape and measured on a VNA",fit:"contain",bg:"#1a1a1a"}],
+  sum:"A folded dipole PCB antenna resonant at 433 MHz, tuned after manufacturing to S11 = −26 dB at resonance.",
+  how:["Developed a folded dipole PCB antenna resonant at 433 MHz using Ansys HFSS","Tuned the manufactured antenna with a VNA and copper tape","Reached S11 = −26 dB at resonance"],
+  tags:["Ansys HFSS","PCB antenna","VNA","433 MHz"]},
+ {id:"aerohacks-drone",title:"Autonomous drone hover",org:"AeroHacks 2026 · 2nd place",area:"Robotics",kind:"bay",
+  sum:"2nd place at AeroHacks 2026: a stable, autonomous indoor hover using two webcams as a tracking grid and a custom closed-loop controller.",
+  howTitle:"What we built",
+  mine:"I developed the Kalman filter that estimates the true error state inside the PID loop.",
+  how:["Turned two webcams into a dual-camera 3D triangulation system for high-precision position tracking","Rejected specular reflections off the transparent cage walls using asymmetric morphological dilation and aspect-ratio heuristics","Put a Kalman filter inside the PID loop to estimate the true error state from noisy vision data, so the derivative term stops spiking and the motors actuate smoothly without jitter"],
+  imgs:[{src:"img/drone.jpg",alt:"The drone flying over the plywood floor of the test cage",pos:"center 55%",fit:"contain",bg:"#1a1a1a"},
+   {src:"img/drone-team.jpg",alt:"The team holding the AeroHacks 2026 2nd place certificate",fit:"contain",bg:"#1a1a1a"},
+   {src:"img/drone-vision.jpg",alt:"Both camera views tracking the drone, with the spike-rejection code beside them",fit:"contain",bg:"#1a1a1a"}],
+  tags:["Computer vision","3D triangulation","Kalman filter","PID control","2nd place"]},
+ {id:"marshall",title:"Marshall: Our firefighting robot",org:"ECSE 211 · McGill University",area:"Robotics",kind:"bay",
+  imgs:[{src:"img/marshall-robot.jpg",alt:"Marshall, the firefighting robot, on a table",pos:"center 60%"},{src:"img/marshall-team.jpg",alt:"The team sitting on a couch behind Marshall"}],
+  sum:"An autonomous robot that navigates a defined environment, finds and puts out “fires”, avoids obstacles and returns safely to its starting point.",
+  howTitle:"What we built",
+  how:["Independent navigation through the environment, avoiding obstacles along the way","Fire detection with a color sensor, with fires represented by red tiles","A sand-dropping mechanism that releases one foam block at a time onto each fire","Multithreaded Python code handling real-time sensor input and motor control","Built on a BrickPi with LEGO Mindstorms pieces, sensors and actuators"],
+  outro:"A truly interdisciplinary effort combining software engineering, hardware integration, mechanical design and plenty of creative problem-solving.",
+  tags:["Robotics","Python","Raspberry Pi","BrickPi","Multithreading"]}
+];
+const XP=[
+ {who:"McGill Rocket Team",what:"Antenna Project Lead",when:"September 2024 – Present",now:true},
+ {who:"The Factory McGill",what:"General Manager",when:"January 2025 – Present",now:true},
+ {who:"McGill University",what:"Course Assistant, ECSE 211: Design Principles and Methods",when:"September 2026 – December 2026"},
+ {who:"Ciena",what:"Analog Design Intern",when:"May 2026 – August 2026"},
+ {who:"Introspect Technology",what:"Hardware Engineering Intern",when:"May 2025 – August 2025"}
+];
+const SK=[
+ ["RF & antennas","Antenna design, Ansys HFSS, VNA, spectrum analyzer"],
+ ["PCB design","Altium, KiCad, OrCAD (Cadence)"],
+ ["Analog design","Virtuoso (Cadence), oscilloscopes, signal generator"],
+ ["Programming","Python, MATLAB, C/C++, SystemVerilog, Verilog-A"]
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* project artworks: one ink, generated */
+const AC={RF:"#FCA311",Robotics:"#E5E5E5"};
+const col=a=>AC[a]||"#FCA311";
+function art(kind,W,H,c){
+  c=c||"#FCA311";
+  const cx=W/2,cy=H/2,R=Math.min(W,H)*.42;let g=`<rect width="${W}" height="${H}" fill="#14213D"/><rect y="${H*.62}" width="${W}" height="${H*.38}" fill="${c}" fill-opacity=".08"/>`;
+  for(let i=1;i<=4;i++)g+=`<circle cx="${cx}" cy="${cy}" r="${R*i/4}" fill="none" stroke="#2c3d63" stroke-width="1"/>`;
+  for(let a=0;a<180;a+=30){const r=a*Math.PI/180;g+=`<line x1="${cx-R*Math.cos(r)}" y1="${cy-R*Math.sin(r)}" x2="${cx+R*Math.cos(r)}" y2="${cy+R*Math.sin(r)}" stroke="#2c3d63" stroke-width="1"/>`}
+  const f={dipole:t=>Math.abs(Math.sin(t)),folded:t=>Math.abs(Math.sin(t))**.7*.95,patch:t=>Math.max(0,Math.cos(t-Math.PI/2))**1.2*.9+.08,yagi:t=>{const c=Math.cos(t);return c>0?c**6:.22*(-c)**3},bay:t=>.55+.3*Math.cos(3*t)**2}[kind];
+  let d="";for(let i=0;i<=180;i++){const t=i/180*2*Math.PI,r=R*f(t);d+=(i?"L":"M")+(cx+r*Math.cos(t)).toFixed(1)+" "+(cy-r*Math.sin(t)).toFixed(1)}
+  g+=`<path d="${d}Z" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2.5"/>`;
+  g+=`<circle cx="${cx}" cy="${cy}" r="4" fill="#ffffff"/>`;
+  return g;
+}
+function drawArt(svg,kind,c){const W=svg.clientWidth||400,H=svg.clientHeight||200;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=art(kind,W,H,c)}
+
+/* hero: wavefronts radiating from a dipole */
+const hero=$("#hero");
+function drawHero(){
+  const W=hero.clientWidth,H=hero.clientHeight;hero.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const sx=W<600?W*.2:W*.16,sy=H*.55;let g=`<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f1f1f"/><stop offset=".55" stop-color="#1a1a1a"/><stop offset="1" stop-color="#141414"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>`;
+  for(let i=1;i<26;i++){const r=i*Math.max(W,H)/18,s=i%4===0?"#FCA311":i%4===2?"#E5E5E5":"#3a3a3a";g+=`<circle cx="${sx}" cy="${sy}" r="${r}" fill="none" stroke="${s}" stroke-opacity="${Math.max(.12,.9-i*.03)}" stroke-width="${i%2?1:2}"/>`}
+  g+=`<circle class="pulse" cx="${sx}" cy="${sy}" r="10" fill="none" stroke="#FCA311" stroke-width="2.5"><animate attributeName="r" from="10" to="${Math.max(W,H)*.5}" dur="4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" from="1" to="0" dur="4s" repeatCount="indefinite"/></circle>`;
+  g+=`<rect x="${sx-4}" y="${sy-H*.28}" width="8" height="${H*.24}" rx="3" fill="#ffffff"/><rect x="${sx-4}" y="${sy+H*.04}" width="8" height="${H*.24}" rx="3" fill="#ffffff"/><rect x="${sx-2}" y="${sy-H*.28}" width="3" height="${H*.24}" fill="#E5E5E5"/><circle cx="${sx}" cy="${sy}" r="7" fill="#FCA311"/>`;
+  if(W>=520){const px=W*.76,py=H*.5,R=Math.min(H*.38,W*.16);let p="";
+    for(let i=1;i<=3;i++)p+=`<circle cx="${px}" cy="${py}" r="${R*i/3}" fill="#121212" fill-opacity="${i==3?.75:0}" stroke="#555555" stroke-opacity=".6"/>`;
+    let d="";for(let i=0;i<=120;i++){const t=i/120*2*Math.PI,r=R*Math.abs(Math.cos(t));d+=(i?"L":"M")+(px+r*Math.cos(t)).toFixed(1)+" "+(py-r*Math.sin(t)).toFixed(1)}
+    p+=`<path d="${d}Z" fill="#FCA311" fill-opacity=".28" stroke="#FCA311" stroke-width="2.5"/>`;
+    p+=`<text x="${px}" y="${py+R+22}" text-anchor="middle" fill="#E5E5E5">Dipole E-plane pattern</text>`;
+    g+=p}
+  hero.innerHTML=g;
+}
+const ro=new ResizeObserver(drawHero);ro.observe(hero);
+
+/* projects */
+const areas=["All",...new Set(P.map(p=>p.area))];let area="All",q="";
+$("#chips").innerHTML=areas.map(a=>`<button class="chip" type="button" data-a="${esc(a)}" aria-pressed="${a==="All"}">${esc(a)}</button>`).join("");
+function render(){
+  const list=P.filter(p=>(area==="All"||p.area===area)&&(p.title+p.sum+p.tags.join(" ")).toLowerCase().includes(q));
+  $("#grid").innerHTML=list.length?list.map(p=>`<button class="card" type="button" data-id="${p.id}" data-a="${esc(p.area)}"><div class="art">${p.imgs?`<img src="${esc(p.imgs[0].src)}" alt="${esc(p.imgs[0].alt)}" style="object-position:${p.imgs[0].pos||"center"}" loading="lazy">`:`<svg data-k="${p.kind}" data-c="${col(p.area)}"></svg>`}</div><div class="body"><div class="meta"><b>${esc(p.area)}</b><span>${esc(p.org)}</span></div><h3>${esc(p.title)}</h3><p style="color:var(--soft)">${esc(p.sum)}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div></button>`).join(""):`<div class="empty">No projects match that search.</div>`;
+  document.querySelectorAll("#grid svg").forEach(s=>drawArt(s,s.dataset.k,s.dataset.c));
+}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;area=b.dataset.a;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render()});
+$("#q").addEventListener("input",e=>{q=e.target.value.toLowerCase().trim();render()});
+const gro=new ResizeObserver(()=>document.querySelectorAll("#grid svg").forEach(s=>drawArt(s,s.dataset.k,s.dataset.c)));gro.observe($("#grid"));
+render();
+
+/* detail dialog */
+const dlg=$("#dlg");
+function open(id){const p=P.find(x=>x.id===id);if(!p)return;
+  $("#dBody").innerHTML=`<div class="meta"><b>${esc(p.area)}</b><span>${esc(p.org)}</span></div><h2 id="dTitle">${esc(p.title)}</h2><p>${esc(p.sum)}</p>${p.mine?`<p class="mine"><b>My part:</b> ${esc(p.mine)}</p>`:""}${p.how.length?`<h3>${esc(p.howTitle||"What I did")}</h3><ul>${p.how.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}${p.outro?`<p>${esc(p.outro)}</p>`:""}<div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`;
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+  const m=$("#dMedia");
+  if(p.imgs){m.className="art photos";
+    m.innerHTML=`<div class="gal" id="gal" tabindex="0" aria-label="Project photos">${p.imgs.map(i=>`<img src="${esc(i.src)}" alt="${esc(i.alt)}" style="object-fit:${i.fit||"cover"};${i.fit?"background:"+(i.bg||"#fff"):"object-position:"+(i.pos||"center")}">`).join("")}</div>`+(p.imgs.length>1?`<button class="gnav gprev" type="button" aria-label="Previous photo">‹</button><button class="gnav gnext" type="button" aria-label="Next photo">›</button><div class="gdots">${p.imgs.map((_,k)=>`<button type="button" aria-label="Photo ${k+1}" data-k="${k}"></button>`).join("")}</div>`:"");
+    const g=$("#gal"),n=p.imgs.length,go=k=>g.scrollTo({left:Math.max(0,Math.min(n-1,k))*g.clientWidth,behavior:"smooth"});
+    const cur=()=>Math.round(g.scrollLeft/Math.max(1,g.clientWidth));
+    const sync=()=>{const c=cur();m.querySelectorAll(".gdots button").forEach((b,k)=>b.setAttribute("aria-current",k===c));const pv=m.querySelector(".gprev"),nx=m.querySelector(".gnext");if(pv){pv.disabled=c===0;nx.disabled=c===n-1}};
+    g.addEventListener("scroll",sync,{passive:true});
+    m.querySelector(".gprev")?.addEventListener("click",()=>go(cur()-1));
+    m.querySelector(".gnext")?.addEventListener("click",()=>go(cur()+1));
+    m.querySelectorAll(".gdots button").forEach(b=>b.addEventListener("click",()=>go(+b.dataset.k)));
+    dlg.onkeydown=e=>{if(e.key==="ArrowRight"){e.preventDefault();go(cur()+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(cur()-1)}};
+    sync();
+  }else{m.className="art";m.innerHTML=`<svg></svg>`;dlg.onkeydown=null;requestAnimationFrame(()=>drawArt(m.firstChild,p.kind,col(p.area)))}
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+}
+$("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open(c.dataset.id)});
+$("#close").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("close",()=>{try{if(P.some(p=>"#"+p.id===location.hash))history.replaceState(null,"","#projects")}catch(e){}});
+if(P.some(p=>"#"+p.id===location.hash))open(location.hash.slice(1));
+
+/* timeline + skills */
+$("#xp").innerHTML=XP.map(x=>`<li><span class="when">${esc(x.when)}</span><span class="who">${esc(x.who)}${x.now?'<span class="now">Current</span>':""}</span><span class="what">${esc(x.what)}</span></li>`).join("");
+$("#skills").innerHTML=SK.map(s=>`<div class="sk"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
+
+/* active nav link */
+const secs=["about","experience","projects","contact"].map(id=>document.getElementById(id));
+const navLinks=[...document.querySelectorAll('.links a[href^="#"]')];
+let lockUntil=0,ticking=false;
+const mark=id=>navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id));
+function spy(){ticking=false;if(performance.now()<lockUntil)return;
+  const line=scrollY+innerHeight*.35;let cur="";
+  const top=s=>s.getBoundingClientRect().top+scrollY;
+  for(const s of secs)if(top(s)-80<=line)cur=s.id;
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1].id;
+  if(line<top(secs[0])-80)cur="";
+  mark(cur)}
+addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(spy)}},{passive:true});
+addEventListener("resize",spy);
+navLinks.forEach(a=>a.addEventListener("click",()=>{mark(a.getAttribute("href").slice(1));lockUntil=performance.now()+1200;a.blur();setTimeout(spy,1250)}));
+spy();
+
+/* copy email */
+$("#copy").addEventListener("click",async()=>{const t=$("#toast");try{await navigator.clipboard.writeText($("#mail").textContent);t.textContent="Email copied"}catch(e){t.textContent="Select the address to copy it"}t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)});
+}
+
+/* live background: PCB traces that route themselves, carry signal pulses, and radiate from vias */
+{
+const cv=document.getElementById("bgfx"),cx=cv.getContext("2d");
+const still=matchMedia("(prefers-reduced-motion: reduce)");
+let W=0,H=0,dpr=1,bg="#fff",traces=[],rings=[],ink="#14213D",gold="#FCA311",last=0,tAcc=0;
+const G=28,DIRS=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+function colours(){const b=getComputedStyle(document.body);ink=b.color;bg=b.backgroundColor;}
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function makeTrace(){
+  let x=Math.round(rnd(0,W/G))*G,y=Math.round(rnd(0,H/G))*G,d=Math.floor(rnd(0,4))*2;
+  const pts=[[x,y]],n=Math.floor(rnd(4,10));
+  for(let i=0;i<n;i++){
+    if(i&&Math.random()<.55)d=(d+(Math.random()<.5?1:7))%8;
+    const len=Math.floor(rnd(2,7))*G,[dx,dy]=DIRS[d],k=dx&&dy?.7071:1;
+    x+=dx*len*k;y+=dy*len*k;pts.push([x,y]);
+  }
+  let L=0;const seg=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(l);L+=l}
+  const comps=[],types=["R","C"];let acc=0;
+  for(let i=0;i<seg.length;i++){const a=pts[i],b=pts[i+1],ax=a[0]===b[0]||Math.abs(a[1]-b[1])<.01;
+    if(ax&&seg[i]>=3*G&&comps.length<2&&Math.random()<.7)comps.push({at:acc+seg[i]/2,ang:Math.atan2(b[1]-a[1],b[0]-a[0]),type:types[Math.floor(Math.random()*2)]});acc+=seg[i]}
+  return{pts,seg,L,comps,grow:0,age:0,life:rnd(7,14),pulse:-1,speed:rnd(120,220),w:Math.random()<.25?2.4:1.4,diff:Math.random()<.3};
+}
+function at(t,s){let r=s;for(let i=0;i<t.seg.length;i++){if(r<=t.seg[i]){const a=t.pts[i],b=t.pts[i+1],f=r/t.seg[i];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}r-=t.seg[i]}return t.pts[t.pts.length-1]}
+function path(t,upto,off){cx.beginPath();let r=upto;cx.moveTo(t.pts[0][0]+off,t.pts[0][1]+off);
+  for(let i=0;i<t.seg.length&&r>0;i++){const a=t.pts[i],b=t.pts[i+1],f=Math.min(1,r/t.seg[i]);cx.lineTo(a[0]+(b[0]-a[0])*f+off,a[1]+(b[1]-a[1])*f+off);r-=t.seg[i]}cx.stroke()}
+function sym(c,x,y,alpha){
+  cx.save();cx.translate(x,y);cx.rotate(c.ang);cx.globalAlpha=1;cx.fillStyle=bg;
+  if(c.type==="Q")cx.fillRect(-18,-25,36,29);else cx.fillRect(-18,-9,36,18);
+  cx.globalAlpha=alpha;cx.strokeStyle=ink;cx.fillStyle=ink;cx.lineWidth=1.5;cx.lineJoin="round";cx.beginPath();
+  if(c.type==="R"){cx.moveTo(-18,0);cx.lineTo(-12,0);[-9,-3,3,9].forEach((px,k)=>cx.lineTo(px,k%2?6:-6));cx.lineTo(12,0);cx.lineTo(18,0)}
+  else if(c.type==="C"){cx.moveTo(-18,0);cx.lineTo(-4,0);cx.moveTo(-4,-8);cx.lineTo(-4,8);cx.moveTo(4,-8);cx.lineTo(4,8);cx.moveTo(4,0);cx.lineTo(18,0)}
+  else{cx.moveTo(-18,0);cx.lineTo(-7,0);cx.lineTo(-7,-9);cx.moveTo(7,-9);cx.lineTo(7,0);cx.lineTo(18,0);
+    [[-9,-4],[-2,2],[4,9]].forEach(([a,b])=>{cx.moveTo(a,-9);cx.lineTo(b,-9)});
+    cx.moveTo(-8,-14);cx.lineTo(8,-14);cx.moveTo(0,-14);cx.lineTo(0,-23);cx.moveTo(0,-9);cx.lineTo(0,0);cx.lineTo(7,0);cx.stroke();
+    cx.beginPath();cx.moveTo(0,-9);cx.lineTo(-2.5,-5);cx.lineTo(2.5,-5);cx.closePath();cx.fill();cx.beginPath()}
+  cx.stroke();cx.restore();
+}
+function target(){return Math.round(Math.min(60,Math.max(14,W*H/26000)))}
+function seed(){traces=[];for(let i=0;i<target();i++){const t=makeTrace();t.grow=t.L;t.age=rnd(0,t.life*.8);traces.push(t)}}
+function grid(){cx.fillStyle=ink;cx.globalAlpha=.045;for(let x=G/2;x<W;x+=G)for(let y=G/2;y<H;y+=G)cx.fillRect(x-.75,y-.75,1.5,1.5)}
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000||0);last=now;
+  if(!document.hidden){
+  cx.clearRect(0,0,W,H);grid();
+  while(traces.length<target())traces.push(makeTrace());
+  traces=traces.filter(t=>t.age<t.life);
+  for(const t of traces){
+    t.age+=dt;t.grow=Math.min(t.L,t.grow+dt*260);
+    const fade=Math.min(1,t.age/.6,(t.life-t.age)/1.5);
+    cx.strokeStyle=ink;cx.lineWidth=t.w;cx.lineCap="round";cx.lineJoin="round";cx.globalAlpha=.085*fade;
+    path(t,t.grow,0);if(t.diff)path(t,t.grow,5);
+    for(const c of t.comps)if(t.grow>=c.at+18){const[px,py]=at(t,c.at);sym(c,px,py,.16*fade)}
+    cx.fillStyle=ink;cx.globalAlpha=.13*fade;
+    const s=t.pts[0];cx.beginPath();cx.arc(s[0],s[1],4,0,7);cx.fill();
+    if(t.grow>=t.L){const e=t.pts[t.pts.length-1];cx.beginPath();cx.arc(e[0],e[1],4,0,7);cx.fill();
+      if(t.pulse<0&&Math.random()<dt*.6)t.pulse=0;}
+    if(t.pulse>=0){t.pulse+=dt*t.speed;
+      if(t.pulse>t.L){if(Math.random()<.5)rings.push({x:t.pts[t.pts.length-1][0],y:t.pts[t.pts.length-1][1],r:4,a:1});t.pulse=-1}
+      else{const[px,py]=at(t,t.pulse);const g=cx.createRadialGradient(px,py,0,px,py,14);g.addColorStop(0,gold);g.addColorStop(1,"rgba(252,163,17,0)");
+        cx.globalAlpha=.7*fade;cx.fillStyle=g;cx.beginPath();cx.arc(px,py,14,0,7);cx.fill();
+        cx.globalAlpha=fade;cx.fillStyle=gold;cx.beginPath();cx.arc(px,py,2.6,0,7);cx.fill();
+        cx.strokeStyle=gold;cx.lineWidth=t.w;cx.globalAlpha=.45*fade;cx.beginPath();const b=at(t,Math.max(0,t.pulse-60));cx.moveTo(b[0],b[1]);
+        const steps=6;for(let k=1;k<=steps;k++){const q=at(t,Math.max(0,t.pulse-60+60*k/steps));cx.lineTo(q[0],q[1])}cx.stroke()}}
+  }
+  rings=rings.filter(r=>r.a>0.02);
+  for(const r of rings){r.r+=dt*70;r.a*=Math.pow(.35,dt);cx.strokeStyle=gold;cx.lineWidth=1.5;
+    for(let k=0;k<3;k++){const rr=r.r-k*14;if(rr<=0)continue;cx.globalAlpha=r.a*.5*(1-k*.3);cx.beginPath();cx.arc(r.x,r.y,rr,0,7);cx.stroke()}}
+  cx.globalAlpha=1;
+  }
+  if(!still.matches)requestAnimationFrame(frame);
+}
+function start(){size();colours();seed();last=performance.now();
+  if(still.matches){traces.forEach(t=>t.age=t.life*.4);frame(last+16)}else requestAnimationFrame(frame)}
+addEventListener("resize",()=>{size();if(still.matches)frame(performance.now())});
+new MutationObserver(colours).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+const mq=matchMedia("(prefers-color-scheme: dark)");mq.addEventListener&&mq.addEventListener("change",colours);
+start();
+}
+</script>
+</body>
+</html>
